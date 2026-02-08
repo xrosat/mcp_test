@@ -1,0 +1,13 @@
+[project]
+name = "mcp-example"
+version = "0.1.0"
+description = "Minimal MCP server + client example (Python, tools over HTTP / Streamable HTTP)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
