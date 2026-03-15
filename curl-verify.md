@@ -28,6 +28,10 @@ curl.exe -i -X POST http://127.0.0.1:8000/mcp `
 
 ---
 
+Očekávaná odpověď:
+ {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"Example Server","version":"1.26.0"}}}
+
+
 ## 2. Seznam nástrojů (tools/list)
 
 Nahraďte `SESSION_ID` hodnotou z hlavičky `mcp-session-id` z kroku 1.
@@ -53,6 +57,9 @@ curl.exe -s -X POST http://127.0.0.1:8000/mcp `
 ```
 
 ---
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"add","description":"Add two numbers and return the sum.","inputSchema":{"properties":{"a":{"title":"A","type":"integer"},"b":{"title":"B","type":"integer"}},"required":["a","b"],"title":"addArguments","type":"object"},"outputSchema":{"properties":{"result":{"title":"Result","type":"integer"}},"required":["result"],"title":"addOutput","type":"object"}},{"name":"multiply","description":"Multiply two numbers and return the product.","inputSchema":{"properties":{"a":{"title":"A","type":"integer"},"b":{"title":"B","type":"integer"}},"required":["a","b"],"title":"multiplyArguments","type":"object"},"outputSchema":{"properties":{"result":{"title":"Result","type":"integer"}},"required":["result"],"title":"multiplyOutput","type":"object"}},{"name":"get_current_time","description":"Return the current date and time in ISO format.","inputSchema":{"properties":{},"title":"get_current_timeArguments","type":"object"},"outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"title":"get_current_timeOutput","type":"object"}}]}}
+
 
 ## 3. Volání nástroje – add
 
